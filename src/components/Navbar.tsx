@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { Menu, X, Sparkles, ArrowRight } from "lucide-react";
+import { Menu, X, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const navLinks = [
@@ -25,10 +25,10 @@ export default function Navbar({ onOpenPricing }: NavbarProps) {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 16);
 
-      const sections = navLinks.map((l) => l.href.replace("#", ""));
-      for (const section of sections.reverse()) {
+      const sections = navLinks.map((l) => l.href.replace("#", "")).reverse();
+      for (const section of sections) {
         const el = document.getElementById(section);
         if (el && window.scrollY >= el.offsetTop - 120) {
           setActiveSection(section);
@@ -36,7 +36,7 @@ export default function Navbar({ onOpenPricing }: NavbarProps) {
         }
       }
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -60,133 +60,130 @@ export default function Navbar({ onOpenPricing }: NavbarProps) {
   };
 
   return (
-    <>
-      <nav
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          isScrolled
-            ? "bg-[#2A4D24]/95 backdrop-blur-md shadow-lg shadow-black/20"
-            : "bg-[#2A4D24] border-b border-white/10"
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-18">
-            {/* Logo Brand with New User Image */}
-            <a
-              href="#beranda"
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick("#beranda");
-              }}
-              className="flex items-center gap-3 group"
-            >
-              <div className="w-10 h-10 rounded-full overflow-hidden bg-white p-0.5 border-2 border-white/40 shadow-sm shrink-0 transition-transform duration-200 group-hover:scale-105">
-                <Image
-                  src="/images/logo-tanipintar.jpg"
-                  alt="TaniPintar Logo"
-                  width={38}
-                  height={38}
-                  className="w-full h-full object-cover rounded-full"
-                  priority
-                />
-              </div>
-              <div className="flex flex-col">
-                <span
-                  className="text-white font-bold text-lg leading-tight tracking-tight group-hover:text-[#E8A317] transition-colors"
-                  style={{ fontFamily: "var(--font-plus-jakarta)" }}
+    <header
+      className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-200 ${
+        isScrolled
+          ? "bg-[#1C3518]/95 backdrop-blur-md border-b border-white/15 shadow-sm"
+          : "bg-[#1C3518] border-b border-white/10"
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16">
+          <a
+            href="#beranda"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick("#beranda");
+            }}
+            className="flex items-center gap-3 group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white rounded-lg"
+          >
+            <div className="w-9 h-9 rounded-lg overflow-hidden border border-white/25 bg-white shrink-0">
+              <Image
+                src="/images/logo-tanipintar.jpg"
+                alt="Logo TaniPintar Bot"
+                width={36}
+                height={36}
+                className="w-full h-full object-cover"
+                priority
+              />
+            </div>
+            <div className="flex flex-col">
+              <span className="text-white font-bold text-base leading-none tracking-tight">
+                TaniPintar Bot
+              </span>
+              <span className="text-white/65 text-[11px] mt-0.5 hidden sm:block">
+                Asisten Pertanian WhatsApp
+              </span>
+            </div>
+          </a>
+
+          <nav aria-label="Navigasi utama" className="hidden md:flex items-center gap-1">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.href.replace("#", "");
+              return (
+                <button
+                  key={link.href}
+                  type="button"
+                  onClick={() => handleNavClick(link.href)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                    isActive
+                      ? "text-white bg-white/15"
+                      : "text-white/75 hover:text-white hover:bg-white/10"
+                  }`}
                 >
-                  TaniPintar Bot
-                </span>
-                <span className="text-white/60 text-[10px] hidden sm:block">
-                  Asisten Cerdas Pertanian di WhatsApp
-                </span>
-              </div>
-            </a>
+                  {link.label}
+                </button>
+              );
+            })}
+          </nav>
 
-            {/* Desktop Navigation Links */}
-            <div className="hidden md:flex items-center gap-1 lg:gap-2">
-              {navLinks.map((link) => {
-                const isActive = activeSection === link.href.replace("#", "");
-                const isPricing = link.href === "#paket-harga";
-                return (
-                  <button
-                    key={link.href}
-                    onClick={() => handleNavClick(link.href)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 relative ${
-                      isActive
-                        ? "text-white bg-white/15"
-                        : "text-white/80 hover:text-white hover:bg-white/10"
-                    } ${isPricing ? "text-[#E8A317] font-bold" : ""}`}
-                    style={{ fontFamily: "var(--font-plus-jakarta)" }}
-                  >
-                    {link.label}
-                    {isPricing && (
-                      <span className="ml-1 px-1.5 py-0.2 bg-[#E8A317] text-[#1A2416] text-[9px] font-extrabold rounded-full">
-                        PROMO
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Right Desktop CTA: Paid Access to WhatsApp */}
-            <div className="hidden md:flex items-center gap-3">
-              <Button
-                onClick={handleCtaClick}
-                className="bg-[#25D366] hover:bg-[#20BA5A] text-white font-bold px-4 py-2 rounded-xl text-xs shadow-md hover:scale-105 transition-all duration-200 flex items-center gap-2 border border-white/20"
-                style={{ fontFamily: "var(--font-plus-jakarta)" }}
-              >
-                <Sparkles className="w-3.5 h-3.5 text-white" />
-                <span>Pilih Paket & Akses WA</span>
-                <span className="bg-[#1A2416]/20 text-[10px] px-1.5 py-0.5 rounded-md font-semibold">
-                  Mulai Rp 49rb
-                </span>
-              </Button>
-            </div>
-
-            {/* Mobile Menu Button */}
-            <button
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden text-white p-2 rounded-xl hover:bg-white/10 transition-colors"
-              aria-label="Toggle menu"
+          <div className="flex items-center gap-3">
+            <Button
+              type="button"
+              onClick={handleCtaClick}
+              className="hidden md:flex bg-[#1F9D4E] hover:bg-[#198240] text-white font-semibold px-4 py-2 h-9 rounded-lg text-xs transition-colors duration-150 items-center gap-1.5 cursor-pointer"
             >
-              {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              <span>Pilih Paket</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Button>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label={mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
+              aria-expanded={mobileOpen}
+              className="md:hidden text-white p-2 rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
+            >
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
+
+            <div
+              className="w-9 h-9 rounded-lg bg-white/95 p-0.5 flex items-center justify-center shrink-0"
+              title="Universitas Muhammadiyah Yogyakarta"
+            >
+              <Image
+                src="/images/logo-umy.png"
+                alt="Logo Universitas Muhammadiyah Yogyakarta"
+                width={32}
+                height={32}
+                className="w-full h-full object-contain"
+                priority
+              />
+            </div>
           </div>
         </div>
+      </div>
 
-        {/* Mobile Dropdown Menu */}
-        {mobileOpen && (
-          <div className="md:hidden bg-[#2A4D24] border-t border-white/10 px-4 py-6 space-y-3 shadow-2xl animate-fade-in">
-            {navLinks.map((link) => (
+      {mobileOpen && (
+        <div className="md:hidden bg-[#1C3518] border-t border-white/10 px-4 py-4 space-y-1">
+          {navLinks.map((link) => {
+            const isActive = activeSection === link.href.replace("#", "");
+            return (
               <button
                 key={link.href}
+                type="button"
                 onClick={() => handleNavClick(link.href)}
-                className="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-white/90 hover:text-white hover:bg-white/10 transition-colors flex items-center justify-between"
-                style={{ fontFamily: "var(--font-plus-jakarta)" }}
+                className={`w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+                  isActive
+                    ? "bg-white/15 text-white font-semibold"
+                    : "text-white/75 hover:text-white hover:bg-white/10"
+                }`}
               >
-                <span>{link.label}</span>
-                {link.href === "#paket-harga" && (
-                  <span className="bg-[#E8A317] text-[#1A2416] text-[10px] font-bold px-2 py-0.5 rounded-full">
-                    Mulai Rp 49rb
-                  </span>
-                )}
+                {link.label}
               </button>
-            ))}
-
-            <div className="pt-3 border-t border-white/10">
-              <Button
-                onClick={handleCtaClick}
-                className="w-full bg-[#25D366] hover:bg-[#20BA5A] text-white font-bold py-3.5 rounded-xl text-sm shadow-md flex items-center justify-center gap-2"
-                style={{ fontFamily: "var(--font-plus-jakarta)" }}
-              >
-                <span>Dapatkan Akses Bot WhatsApp</span>
-                <ArrowRight className="w-4 h-4" />
-              </Button>
-            </div>
+            );
+          })}
+          <div className="pt-3 border-t border-white/10">
+            <Button
+              type="button"
+              onClick={handleCtaClick}
+              className="w-full bg-[#1F9D4E] hover:bg-[#198240] text-white font-semibold h-10 rounded-lg text-sm cursor-pointer"
+            >
+              Pilih Paket — Mulai Rp 49.000
+            </Button>
           </div>
-        )}
-      </nav>
-    </>
+        </div>
+      )}
+    </header>
   );
 }
