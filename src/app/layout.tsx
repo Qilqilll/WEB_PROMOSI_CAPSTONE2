@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "TaniPintar Bot - Asisten Cerdas Pertanian di WhatsApp",
-    description: "Deteksi hama & penyakit tanaman cabai dan padi instan di WhatsApp. Berlangganan mulai Rp 49.000 / musim.",
+    description: "Deteksi hama & penyakit tanaman cabai dan padi instan di WhatsApp. Berlangganan mulai Rp 39.000 / musim.",
     type: "website",
     locale: "id_ID",
     images: ["/images/logo-tanipintar.jpg"],

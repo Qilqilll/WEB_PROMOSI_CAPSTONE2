@@ -29,7 +29,7 @@ export default function FooterSection() {
           </p>
           <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-3 py-1.5 rounded-xl text-[11px] text-[#E8A317]">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Paket Mulai Rp 49.000 / Musim Tanam</span>
+            <span>Paket Mulai Rp 39.000 / Musim Tanam</span>
           </div>
         </div>
 
@@ -81,6 +81,35 @@ export default function FooterSection() {
               <span>Verifikasi Pembayaran Otomatis QRIS</span>
             </p>
           </div>
+        </div>
+      </div>
+
+      {/* Academic Watermark Strip */}
+      <div className="max-w-7xl mx-auto mb-8 bg-white/95 rounded-2xl px-5 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md border border-white/20">
+        <div className="flex items-center gap-4 flex-wrap justify-center sm:justify-start">
+          <Image
+            src="/images/logo-umy.png"
+            alt="Logo Universitas Muhammadiyah Yogyakarta"
+            width={180}
+            height={36}
+            className="h-8 sm:h-9 w-auto object-contain"
+          />
+          <span className="hidden sm:inline-block h-8 w-px bg-gray-300" />
+          <Image
+            src="/images/logo-ti-umy.png"
+            alt="Logo Teknologi Informasi UMY"
+            width={56}
+            height={56}
+            className="h-13 sm:h-14 w-13 sm:w-14 object-contain shrink-0"
+          />
+        </div>
+        <div className="text-center sm:text-right">
+          <p className="text-[11px] font-bold text-[#2A4D24] uppercase tracking-wider" style={{ fontFamily: "var(--font-plus-jakarta)" }}>
+            Capstone Project • Teknologi Informasi
+          </p>
+          <p className="text-[11px] text-[#5F6B58]" style={{ fontFamily: "var(--font-plus-jakarta)" }}>
+            Universitas Muhammadiyah Yogyakarta
+          </p>
         </div>
       </div>
 

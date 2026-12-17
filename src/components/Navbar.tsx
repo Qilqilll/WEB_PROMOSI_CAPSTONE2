@@ -139,7 +139,7 @@ export default function Navbar({ onOpenPricing }: NavbarProps) {
                 <Sparkles className="w-3.5 h-3.5 text-white" />
                 <span>Pilih Paket & Akses WA</span>
                 <span className="bg-[#1A2416]/20 text-[10px] px-1.5 py-0.5 rounded-md font-semibold">
-                  Mulai Rp 49rb
+                  Mulai Rp 39rb
                 </span>
               </Button>
             </div>
@@ -168,7 +168,7 @@ export default function Navbar({ onOpenPricing }: NavbarProps) {
                 <span>{link.label}</span>
                 {link.href === "#paket-harga" && (
                   <span className="bg-[#E8A317] text-[#1A2416] text-[10px] font-bold px-2 py-0.5 rounded-full">
-                    Mulai Rp 49rb
+                    Mulai Rp 39rb
                   </span>
                 )}
               </button>

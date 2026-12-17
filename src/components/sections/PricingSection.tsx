@@ -16,8 +16,8 @@ export const PRICING_PLANS: (PricingPlan & {
   {
     id: "musim",
     name: "Paket 1 Musim Tanam",
-    price: 49000,
-    originalPrice: 99000,
+    price: 39000,
+    originalPrice: 79000,
     period: "3 Bulan Penuh",
     badge: "Hemat 1x Siklus Panen",
     description: "Pilihan pas untuk petani mandiri yang sedang menggarap 1 siklus tanam cabai atau padi (wilayah DIY & Magelang).",
@@ -39,12 +39,12 @@ export const PRICING_PLANS: (PricingPlan & {
   {
     id: "sukses",
     name: "Paket Petani Sukses",
-    price: 149000,
-    originalPrice: 299000,
+    price: 77000,
+    originalPrice: 159000,
     period: "1 Tahun (4 Musim Tanam)",
     badge: "PALING POPULER • HEMAT 50%",
     isPopular: true,
-    description: "Solusi terlengkap & paling hemat! Hanya ~Rp 12.000/bulan untuk pendampingan budidaya cabai & padi sepanjang tahun.",
+    description: "Solusi terlengkap & paling hemat! Hanya ~Rp 6.500/bulan untuk pendampingan budidaya cabai & padi sepanjang tahun.",
     features: [
       "Semua Fasilitas Paket 1 Musim Tanam",
       "Akses Penuh 1 Tahun (365 Hari Non-Stop)",
@@ -60,8 +60,8 @@ export const PRICING_PLANS: (PricingPlan & {
   {
     id: "gapoktan",
     name: "Paket Kelompok Tani",
-    price: 499000,
-    originalPrice: 999000,
+    price: 119000,
+    originalPrice: 249000,
     period: "1 Tahun (Multi-User)",
     badge: "Solusi Gapoktan & Desa",
     description: "Didesain untuk Kelompok Tani (Poktan), Gapoktan, Koperasi Tani, atau Dinas Pertanian Desa di DIY & Magelang.",

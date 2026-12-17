@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { ArrowDown, CheckCircle2, ShieldCheck, ArrowRight, MapPin } from "lucide-react";
+import { ArrowDown, CheckCircle2, ShieldCheck, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface HeroSectionProps {
@@ -48,33 +48,26 @@ export default function HeroSection({ onOpenPricing }: HeroSectionProps) {
         <div className="absolute bottom-0 right-0 w-72 h-72 rounded-full bg-[#E8A317]/10 translate-x-1/3 translate-y-1/3 pointer-events-none blur-3xl" />
 
         <div ref={textRef} className="relative z-10 max-w-2xl">
-          {/* Logo Brand Header & Scope Badge */}
-          <div className="flex flex-wrap items-center gap-3 mb-6">
-            <div className="inline-flex items-center gap-3 bg-white/10 border border-white/20 backdrop-blur-md px-4 py-2 rounded-2xl shadow-sm">
-              <div className="w-10 h-10 rounded-xl overflow-hidden bg-white shrink-0 flex items-center justify-center shadow-md">
-                <Image
-                  src="/images/logo-tanipintar.jpg"
-                  alt="Logo TaniPintar Bot"
-                  width={40}
-                  height={40}
-                  className="object-contain"
-                  priority
-                />
-              </div>
-              <div>
-                <h2 className="text-white font-bold text-sm tracking-wide leading-none" style={{ fontFamily: "var(--font-plus-jakarta)" }}>
-                  TaniPintar Bot
-                </h2>
-                <p className="text-[#E8A317] text-[11px] font-medium mt-0.5">
-                  WhatsApp AI Support Agent with RAG & Memory
-                </p>
-              </div>
-            </div>
-
-            {/* Scope Pill */}
-            <div className="inline-flex items-center gap-1.5 bg-[#E8A317]/15 border border-[#E8A317]/30 px-3.5 py-1.5 rounded-xl text-[11px] text-[#E8A317] font-semibold">
-              <MapPin className="w-3.5 h-3.5" />
-              <span>Khusus DIY & Magelang • Cabai & Padi</span>
+          {/* University Origin Watermark Badge (Top) */}
+          <div className="mb-6">
+            <div className="inline-flex items-center gap-3.5 bg-white/95 border border-white/40 px-4 py-1.5 rounded-2xl shadow-md">
+              <Image
+                src="/images/logo-umy.png"
+                alt="Universitas Muhammadiyah Yogyakarta"
+                width={140}
+                height={28}
+                className="h-6 w-auto object-contain"
+                priority
+              />
+              <span className="h-6 w-px bg-gray-300 shrink-0" />
+              <Image
+                src="/images/logo-ti-umy.png"
+                alt="Teknologi Informasi UMY"
+                width={44}
+                height={44}
+                className="h-10 w-10 object-contain shrink-0"
+                priority
+              />
             </div>
           </div>
 
@@ -111,7 +104,7 @@ export default function HeroSection({ onOpenPricing }: HeroSectionProps) {
                   </svg>
                   <span>Beli Akses Bot WhatsApp</span>
                   <span className="bg-[#1A2416]/20 text-[11px] font-semibold px-2 py-0.5 rounded-full">
-                    Mulai Rp 49rb
+                    Mulai Rp 39rb
                   </span>
                 </Button>
               </a>

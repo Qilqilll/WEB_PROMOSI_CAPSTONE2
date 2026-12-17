@@ -133,7 +133,7 @@ export default function CaraPakaiSection({ onOpenPricing }: CaraPakaiSectionProp
               Siap Menyelamatkan Tanaman & Maksimalkan Panen?
             </h3>
             <p className="text-white/80 text-xs sm:text-sm" style={{ fontFamily: "var(--font-plus-jakarta)" }}>
-              Daftar sekarang mulai Rp 49.000 untuk 1 musim penuh pendampingan AI 24 jam.
+              Daftar sekarang mulai Rp 39.000 untuk 1 musim penuh pendampingan AI 24 jam.
             </p>
           </div>
 
